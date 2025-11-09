@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CameraPositionManager : MonoBehaviour
+public class CameraPositionManager
 {
     // Posizioni e rotazioni predefinite
     private Vector3 mainCameraPosition = new Vector3(1.973f, 1.751f, 2.912f);
