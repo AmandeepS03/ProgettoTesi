@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+  <h2 class="mb-3">{{ paziente.nome }} {{ paziente.cognome }}</h2>
+  <p><strong>Data di nascita:</strong>
+  {% if paziente.data_nascita %}
+    {{ paziente.data_nascita.split('-')[2] }}/{{ paziente.data_nascita.split('-')[1] }}/{{ paziente.data_nascita.split('-')[0] }}
+  {% else %}
+    —
+  {% endif %}
+</p>
+
+  <p><strong>Indirizzo:</strong> {{ paziente.indirizzo }}</p>
+
+  <hr>
+
+  <h4 class="mt-4">Carica File Esercizio</h4>
+  <form method="POST" enctype="multipart/form-data" class="mb-4">
+    <div class="mb-3">
+      <label class="form-label">Tipo esercizio</label>
+      <select name="tipo_esercizio" class="form-select">
+        <option>Bridge</option>
+        <option>Plank</option>
+        <option>Wall Angels</option>
+        <option>Cat Cow</option>
+        <option>Bird Dog</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">File</label>
+      <input type="file" name="file" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Carica</button>
+  </form>
+
+  <hr>
+
+  <h4 class="mt-4 mb-3">File caricati</h4>
+
+  {% if files %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Tipo esercizio</th>
+          <th scope="col">Nome file</th>
+          <th scope="col">Data caricamento</th>
+          <th scope="col">Visualizza</th>
+          <th scope="col">Elimina</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files|sort(attribute='data_caricamento', reverse=True) %}
+        <tr>
+          <td>{{ f.tipo_esercizio }}</td>
+          <td><a href="{{ url_for('download_file', file_id=f.id) }}">{{ f.nome_file }}</a></td>
+          <td>
+            {% if f.data_caricamento %}
+              {{ f.data_caricamento.strftime('%d/%m/%Y %H:%M') }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('visualizza_file', file_id=f.id) }}" class="btn btn-outline-info btn-sm">
+              Visualizza
+            </a>
+          </td>
+          <td>
+            <!-- Bottone cestino -->
+            <button type="button" class="btn btn-sm text-dark" data-bs-toggle="modal" 
+                    data-bs-target="#confirmDeleteModal{{ f.id }}">
+              <i class="bi bi-trash-fill"></i>
+            </button>
+
+            <!-- Modal di conferma -->
+            <div class="modal fade" id="confirmDeleteModal{{ f.id }}" tabindex="-1" aria-labelledby="modalLabel{{ f.id }}" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="modalLabel{{ f.id }}">Conferma eliminazione</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                  </div>
+                  <div class="modal-body">
+                    Sei sicuro di voler eliminare il file <strong>{{ f.nome_file }}</strong>?
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                    <form action="{{ url_for('delete_file', file_id=f.id) }}" method="POST" style="display:inline;">
+                      <button type="submit" class="btn btn-danger">Elimina</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted">Nessun file caricato per questo paziente.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+{% macro datetimeformat(value) %}
+  {{ value.strftime('%d/%m/%Y') }}
+{% endmacro %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-3">Lista Pazienti</h2>
+<a href="{{ url_for('add_patient') }}" class="btn btn-primary mb-3">➕ Aggiungi Paziente</a>
+
+<table class="table table-striped align-middle text-center">
+  <thead class="table-dark">
+    <tr>
+      <th>Nome</th>
+      <th>Cognome</th>
+      <th>Apri</th>
+      <th>Elimina</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in pazienti %}
+    <tr>
+      <td>{{ p.nome }}</td>
+      <td>{{ p.cognome }}</td>
+      <td>
+        <a href="{{ url_for('patient_detail', paziente_id=p.id) }}" class="btn btn-sm btn-outline-info">
+          Apri
+        </a>
+      </td>
+      <td>
+        <!-- Bottone cestino -->
+        <button type="button" class="btn btn-sm text-dark" data-bs-toggle="modal" 
+                data-bs-target="#confirmDeleteModal{{ p.id }}">
+          <i class="bi bi-trash-fill"></i>
+        </button>
+
+        <!-- Modal di conferma -->
+        <div class="modal fade" id="confirmDeleteModal{{ p.id }}" tabindex="-1" aria-labelledby="modalLabel{{ p.id }}" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="modalLabel{{ p.id }}">Conferma eliminazione</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+              </div>
+              <div class="modal-body">
+                Sei sicuro di voler eliminare il paziente <strong>{{ p.nome }} {{ p.cognome }}</strong> e tutti i suoi file?
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                <form action="{{ url_for('delete_patient', paziente_id=p.id) }}" method="POST" style="display:inline;">
+                  <button type="submit" class="btn btn-danger">Elimina</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
