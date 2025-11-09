@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Aggiungi Nuovo Paziente</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label>Nome</label>
+    <input type="text" name="nome" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Cognome</label>
+    <input type="text" name="cognome" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Data di Nascita</label>
+    <input type="date" name="data_nascita" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label>Indirizzo</label>
+    <input type="text" name="indirizzo" class="form-control">
+  </div>
+  <button type="submit" class="btn btn-success">Salva</button>
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">Annulla</a>
+</form>
+{% endblock %}
