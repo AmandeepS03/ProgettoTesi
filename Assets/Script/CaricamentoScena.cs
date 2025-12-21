@@ -6,13 +6,11 @@ public class CaricamentoScena : MonoBehaviour
 
     void Start()
     {
-        // Camera cameraMain = GameObject.Find("Camera").GetComponent<Camera>(); 
         CameraPositionManager cameraManager = new CameraPositionManager();
         Transform cameraOffset = GameObject.Find("Camera Offset").transform;
-        //Camera cameraMain = Camera.main;
-        //Camera cameraWA = GameObject.Find("CameraWA").GetComponent<Camera>();
 
         GameObject canvasWA = GameObject.Find("CanvasWA");
+        GameObject canvas = GameObject.Find("Canvas");
     
         GameObject plank = GameObject.Find("Plank");
         GameObject bridge = GameObject.Find("Bridge");
@@ -21,7 +19,7 @@ public class CaricamentoScena : MonoBehaviour
         GameObject birdDog = GameObject.Find("BirdDog");
         
          // Disattivo tutto all'inizio
-        //cameraWA.gameObject.SetActive(false);
+        
         canvasWA.gameObject.SetActive(false);
         plank.SetActive(false);
         bridge.SetActive(false);
@@ -38,8 +36,7 @@ public class CaricamentoScena : MonoBehaviour
             case 2: bridge.SetActive(true); break;
             case 3:
                 
-                //cameraMain.gameObject.SetActive(false);
-                //cameraWA.gameObject.SetActive(true);
+                canvas.SetActive(false);
                 cameraManager.SetToCameraWAView(cameraOffset);
                 canvasWA.gameObject.SetActive(true);
                 wallAngels.SetActive(true);
